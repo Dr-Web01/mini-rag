@@ -42,8 +42,9 @@ def score(question, chunk):
     return len(words(question) & words(chunk))
 def find_best_chunk(question, chunks):
     return max(chunks, key=lambda chunk: score(question, chunk))
-questions = ["What instruments did prehistoric cultures use for music?",
-            "How did ancient people make sound from bones?",
+if __name__ == "__main__":
+    questions = ["What instruments did prehistoric cultures use for music?",
+             "How did ancient people make sound from bones?",
             "Which traditions influenced Tang dynasty music?",
             "what are the oldest signs of human making tunes?"]
 from sentence_transformers import SentenceTransformer, util
@@ -76,9 +77,11 @@ Answer:"""
             print(f"Attempt {attempt + 1} failed: {e}")
             time.sleep(10)
     return "I don't know"
+if __name__ == "__main__":
+    questions.append("Who invented the electric guitar?")
 
-questions.append("Who invented the electric guitar?")
-for q in questions:
-    print("Q.", q)
-    print("A.", answer(q))
-    print()
+if __name__ == "__main__":
+    for q in questions:
+        print("Q.", q)
+        print("A.", answer(q))
+        print()
